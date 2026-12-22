@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>VersoGPT</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>VersoGPT</h1>
+          <span>Ton assistant intelligent</span>
+        </div>
+      </div>
+      <div id="account"></div>
+    </header>
+
+    <section id="login" class="login-card">
+      <h2>Bienvenue sur VersoGPT</h2>
+      <p>Connecte-toi pour commencer.</p>
+
+      <form id="loginForm">
+        <input id="name" placeholder="Ton pseudo" minlength="2" maxlength="24" required>
+        <button type="submit">Entrer</button>
+      </form>
+
+      <details>
+        <summary>Connexion développeur</summary>
+        <form id="devForm">
+          <input id="devPassword" type="password" placeholder="Mot de passe développeur" required>
+          <button type="submit">Connexion Dev</button>
+        </form>
+      </details>
+    </section>
+
+    <main id="appContent" hidden>
+      <nav class="tabs">
+        <button class="tab active" data-tab="chat">💬 Chat</button>
+        <button class="tab" data-tab="players">👥 Joueurs</button>
+        <button class="tab" data-tab="premium">👑 Premium</button>
+        <button class="tab" data-tab="dev" id="devTab" hidden>⚙ Développeur</button>
+      </nav>
+
+      <section id="chat" class="page">
+        <div class="chat-heading">
+          <h2>Conversation</h2>
+          <span>VersoGPT AI</span>
+        </div>
+
+        <div id="messages" class="messages">
+          <div class="message assistant">
+            Salut ! Je suis VersoGPT. Comment puis-je t'aider ?
+          </div>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <textarea id="prompt" rows="2" placeholder="Écris ton message..." required></textarea>
+          <button type="submit">Envoyer ➤</button>
+        </form>
+
+        <form id="imageForm" class="image-form">
+          <input id="imagePrompt" placeholder="Décris une image à générer...">
+          <button type="submit">🎨 Créer</button>
+        </form>
+      </section>
+
+      <section id="players" class="page" hidden>
+        <h2>👥 Joueurs</h2>
+        <div id="playerList"></div>
+      </section>
+
+      <section id="premium" class="page" hidden>
+        <h2>👑 Membres Premium</h2>
+        <div id="premiumList"></div>
+      </section>
+
+      <section id="dev" class="page" hidden>
+        <h2>⚙ Espace Développeur</h2>
+        <p>Gestion des joueurs et des accès Premium.</p>
+        <div id="devList"></div>
+      </section>
+    </main>
+
+    <footer>
+      VersoGPT © 2026 — Assistant IA
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
