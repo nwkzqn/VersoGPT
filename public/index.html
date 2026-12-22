@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>VersoGPT</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- PayPal : remplace le Client ID par celui de test -->
+  <script src="https://www.paypal.com/sdk/js?client-id=REMPLACE_PAR_TON_CLIENT_ID&currency=EUR"></script>
+</head>
+
+<body>
+
+  <!-- CONNEXION -->
+  <div id="login" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <h1>VersoGPT</h1>
+      <p>Ton assistant intelligent.</p>
+
+      <input
+        id="name"
+        type="text"
+        maxlength="24"
+        minlength="2"
+        placeholder="Choisis ton pseudo"
+        required
+      >
+
+      <button type="submit">
+        Entrer dans VersoGPT
+      </button>
+    </form>
+  </div>
+
+  <!-- APPLICATION -->
+  <div id="appContent" class="app hidden">
+
+    <!-- BARRE LATÉRALE -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        VersoGPT
+      </div>
+
+      <button id="newChat" class="new-chat">
+        ＋ Nouveau chat
+      </button>
+
+      <div class="side-label">
+        Historique
+      </div>
+
+      <div id="history" class="history"></div>
+
+      <div class="sidebar-bottom">
+
+        <button id="premiumTab">
+          ★ Passer à Premium
+        </button>
+
+        <button id="devTab" class="hidden">
+          ⚙ Développeur
+        </button>
+
+        <button id="logout">
+          Déconnexion
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main">
+
+      <header class="topbar">
+        <span id="account"></span>
+        <span id="userBadge"></span>
+      </header>
+
+      <!-- CHAT -->
+      <section id="chatView" class="view">
+
+        <div id="messages" class="messages">
+
+          <div class="welcome">
+            <h1>Que veux-tu faire aujourd'hui ?</h1>
+            <p>Pose une question à VersoGPT.</p>
+          </div>
+
+        </div>
+
+        <form id="chatForm" class="composer">
+
+          <textarea
+            id="prompt"
+            rows="1"
+            placeholder="Écris ton message..."
+            required
+          ></textarea>
+
+          <button type="submit" aria-label="Envoyer">
+            ↑
+          </button>
+
+        </form>
+
+        <p class="disclaimer">
+          VersoGPT peut faire des erreurs.
+          Vérifie les informations importantes.
+        </p>
+
+      </section>
+
+      <!-- PREMIUM -->
+      <section id="premiumView" class="view hidden">
+
+        <div class="page-card premium-card">
+
+          <div class="christmas">
+            OFFRE SPÉCIALE DE NOËL
+          </div>
+
+          <h1>VersoGPT Premium</h1>
+
+          <p>
+            Profite de l'expérience Premium.
+          </p>
+
+          <div class="price">
+            0,99 €
+            <small>/ paiement unique</small>
+          </div>
+
+          <ul>
+            <li>Badge Premium dans les conversations</li>
+            <li>Accès aux fonctions Premium activées</li>
+            <li>Activation après confirmation du paiement</li>
+          </ul>
+
+          <div id="paypal-button-container"></div>
+
+          <p id="premiumMessage"></p>
+
+        </div>
+
+      </section>
+
+      <!-- DÉVELOPPEUR -->
+      <section id="devView" class="view hidden">
+
+        <div class="dev-content">
+
+          <h1>Tableau de bord développeur</h1>
+
+          <p>
+            Zone privée réservée au développeur.
+          </p>
+
+          <h2>Joueurs connectés</h2>
+
+          <div id="playerList"></div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="/app.js"></script>
+
+</body>
+</html>
