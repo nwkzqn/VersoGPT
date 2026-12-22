@@ -1,29 +1,16 @@
-# VersoGPT v2 — version corrigée
+# VersoGPT 4
 
-## Fonctions
-- Chat via l'API Responses d'OpenAI.
-- Envoi d'images au chat (PNG/JPG/WEBP, limite 4 Mo).
-- Génération d'images via `gpt-image-1` (si activé sur le compte API).
-- Dictée vocale avec Web Speech API (navigateur compatible, généralement HTTPS).
-- Console développeur protégée par `DEV_PASSWORD` et cookie HTTP-only.
-- Commandes personnalisées persistées dans `commands.json`, gérées depuis la console.
-- Compteur d'utilisateurs actifs approximatif (visiteurs uniques par onglet/navigateur, activité 60 secondes).
-- Paiement PayPal conservé en mode sandbox par défaut.
+Application Node.js/Express avec chat IA, analyse d'images, dictée vocale du navigateur et panneau développeur protégé.
 
-## Installation
-1. Node.js 20+.
-2. `npm install`
-3. Copier `.env.example` vers `.env`, puis remplir `OPENAI_API_KEY`, `SESSION_SECRET` et `DEV_PASSWORD`.
-4. `npm start`, puis ouvrir `http://localhost:3000`.
+## Lancement
+1. `npm install`
+2. Copier `.env.example` vers `.env` et renseigner les variables.
+3. `npm start`
 
-## Commandes personnalisées
-Dans la console DEV, crée une commande avec son nom, sa description et sa réponse.
-Les visiteurs l'utilisent ensuite dans le chat avec `/nom`. Dans la réponse, `{texte}` est remplacé par le texte écrit après la commande.
-La commande `/createcommande nom | description | réponse` est aussi reconnue comme demande d'aide/format, mais la création réelle doit être faite dans la console développeur pour éviter que n'importe quel visiteur ajoute des commandes.
+Sur Render : Build command `npm install`, Start command `npm start`. Ajouter `OPENAI_API_KEY`, `DEV_PASSWORD` et `SESSION_SECRET` dans Environment.
 
-## Important
-- Le compteur indique les visiteurs ayant envoyé un signal récemment, pas des comptes authentifiés ni des personnes uniques garanties.
-- Le mode développeur ne permet pas d'exécuter du code arbitraire : il gère uniquement des commandes-réponses.
-- Le micro nécessite un navigateur compatible et souvent HTTPS. Le navigateur doit autoriser l'accès au micro.
-- L'API OpenAI nécessite une clé valide, des crédits et l'accès aux modèles utilisés. Les clés restent côté serveur.
-- Les paiements doivent être administrés et vérifiés par un adulte responsable. PayPal Sandbox ne prélève pas d'argent réel. Ne passe pas en production sans configuration et vérifications appropriées.
+Le micro utilise la reconnaissance vocale du navigateur (HTTPS requis et prise en charge variable selon le navigateur). L'analyse d'image et le chat nécessitent une clé API OpenAI et peuvent entraîner des coûts d'API.
+
+Le lien PayPal fourni ouvre une page externe. Ce projet ne vérifie pas automatiquement les paiements PayPal.me : ne débloquez jamais Premium sur la seule base d'un clic ou d'une valeur stockée dans le navigateur. Vérifiez le paiement côté responsable du compte avant d'accorder l'accès.
+
+Le tableau développeur affiche les sessions actives approximatives de ce processus serveur, pas des utilisateurs uniques authentifiés.
