@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050805">
+  <title>VersoGPT V90.0</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">V</div>
+      <div class="eyebrow">VERSION 90.0</div>
+      <h1>Verso<span>GPT</span></h1>
+      <p class="auth-subtitle">Ton assistant. Ta communauté. Ton univers.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth="login">Connexion</button>
+        <button class="auth-tab" data-auth="register">Créer un compte</button>
+      </div>
+
+      <form id="authForm">
+        <label for="authUsername">Pseudo</label>
+        <input id="authUsername" autocomplete="username" minlength="3" maxlength="20" required placeholder="Ton pseudo">
+
+        <label for="authPassword">Mot de passe</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="10" required placeholder="10 caractères minimum">
+
+        <button class="primary-button auth-submit" type="submit" id="authSubmit">Se connecter <span>→</span></button>
+      </form>
+      <p id="authError" class="error-text"></p>
+      <p class="auth-footnote">En créant un compte, tu acceptes de respecter les autres membres.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">V</div>
+        <div>
+          <div class="brand-name">Verso<span>GPT</span></div>
+          <div class="brand-version">V90.0 COMMUNITY</div>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="new-chat-button">
+        <span class="plus-icon">＋</span> Nouvelle discussion
+      </button>
+
+      <div class="side-label">ESPACE PERSONNEL</div>
+      <button class="nav-item active" data-page="assistant">
+        <span class="nav-icon">✳</span> Assistant IA
+      </button>
+      <button class="nav-item" data-page="community">
+        <span class="nav-icon">◉</span> Chat communautaire
+        <span class="live-dot"></span>
+      </button>
+
+      <div class="side-label history-heading">HISTORIQUE <span>RÉCENT</span></div>
+      <div id="historyList" class="history-list">
+        <div class="empty-history">Tes discussions apparaîtront ici.</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="online-card">
+          <span class="live-dot"></span>
+          <div><strong id="onlineCount">0</strong><small>membre(s) en ligne</small></div>
+        </div>
+        <button class="profile-button" id="profileButton">
+          <div class="avatar" id="profileAvatar">V</div>
+          <div class="profile-info">
+            <strong id="profileName">Utilisateur</strong>
+            <small id="profileRole">Membre</small>
+          </div>
+          <span class="profile-more">···</span>
+        </button>
+        <button class="logout-button" id="logoutBtn">↪ Déconnexion</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="icon-button mobile-menu" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb"><span>VERSOGPT</span><b>/</b><strong id="pageTitle">Assistant IA</strong></div>
+        <div class="topbar-right">
+          <span class="status-pill"><i></i> Système actif</span>
+          <button id="devButton" class="dev-button hidden">◆ Développeur</button>
+        </div>
+      </header>
+
+      <section id="assistantPage" class="page assistant-page">
+        <div id="welcome" class="welcome">
+          <div class="welcome-chip"><span class="sparkle">✦</span> TON ASSISTANT INTELLIGENT</div>
+          <h1>Salut <span id="welcomeName">!</span><br>On fait quoi <span class="green-text">aujourd'hui ?</span></h1>
+          <p>Pose tes questions, imagine, apprends, crée. VersoGPT est là pour t'aider.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Aide-moi à apprendre quelque chose de nouveau."><span>✦</span><b>Apprendre</b><small>Découvrir un sujet</small></button>
+            <button class="suggestion" data-prompt="Aide-moi à trouver une idée de projet créatif."><span>◈</span><b>Créer</b><small>Faire naître une idée</small></button>
+            <button class="suggestion" data-prompt="Aide-moi à résoudre un problème étape par étape."><span>⌘</span><b>Résoudre</b><small>Avancer ensemble</small></button>
+          </div>
+        </div>
+
+        <div id="messageList" class="message-list" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <form id="chatForm" class="composer">
+            <textarea id="chatInput" rows="1" maxlength="12000" placeholder="Écris ton message à VersoGPT..." aria-label="Ton message"></textarea>
+            <div class="composer-bottom">
+              <span class="composer-hint"><span class="tiny-spark">✦</span> VersoGPT peut faire des erreurs. Vérifie les informations importantes.</span>
+              <button id="sendButton" class="send-button" type="submit" aria-label="Envoyer">↑</button>
+            </div>
+          </form>
+          <div class="composer-caption">Propulsé par Gemini · <span>VersoGPT V90.0</span></div>
+        </div>
+      </section>
+
+      <section id="communityPage" class="page community-page hidden">
+        <div class="community-heading">
+          <div>
+            <div class="welcome-chip"><span class="sparkle">◉</span> ESPACE COMMUNAUTAIRE</div>
+            <h1>Le salon <span class="green-text">Verso.</span></h1>
+            <p>Discute avec les autres membres de la communauté.</p>
+          </div>
+          <div class="community-online"><span class="live-dot"></span><strong id="communityOnline">0</strong> en ligne</div>
+        </div>
+
+        <div class="chat-room">
+          <div class="room-header">
+            <div class="room-symbol">#</div>
+            <div><strong>général</strong><small>Le salon principal de VersoGPT</small></div>
+            <span class="room-live"><i></i> EN DIRECT</span>
+          </div>
+          <div id="communityMessages" class="community-messages">
+            <div class="room-welcome"><div class="room-welcome-icon">✦</div><h3>Bienvenue dans le salon !</h3><p>Respecte les autres membres et profite de la discussion.</p></div>
+          </div>
+          <form id="communityForm" class="community-composer">
+            <input id="communityInput" maxlength="1000" placeholder="Envoyer un message dans #général..." autocomplete="off">
+            <button type="submit" aria-label="Envoyer">↑</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="developerPage" class="page developer-page hidden">
+        <div class="welcome-chip">◆ CENTRE DE CONTRÔLE</div>
+        <h1>Panel <span class="green-text">développeur.</span></h1>
+        <p>Administration de la communauté VersoGPT.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><small>MEMBRES</small><strong id="statUsers">—</strong></div>
+          <div class="stat-card"><small>MESSAGES COMMUNAUTAIRES</small><strong id="statMessages">—</strong></div>
+          <div class="stat-card"><small>DISCUSSIONS IA</small><strong id="statConversations">—</strong></div>
+          <div class="stat-card"><small>EN LIGNE</small><strong id="statOnline">—</strong></div>
+        </div>
+        <div class="admin-section">
+          <h2>Gestion des membres</h2>
+          <p>Attribue les rôles et les badges de la communauté.</p>
+          <div id="adminUsers" class="admin-users"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
